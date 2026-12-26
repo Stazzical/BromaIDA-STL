@@ -1,0 +1,24 @@
+#pragma once
+
+#include "base"
+#include "cstddef"
+
+namespace std
+{
+	template <class _Tp>
+	struct __list_node_base {
+		__list_node_base* __prev_;
+		__list_node_base* __next_;
+	};
+
+	template <class _Tp>
+	struct __list_node : __list_node_base<_Tp> {
+		_Tp __value_;
+	};
+
+	template <class _Tp, class _Alloc = allocator<_Tp>>
+	class list {
+		__list_node_base<_Tp> __end_;
+		size_t __size_;
+	};
+}

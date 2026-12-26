@@ -1,0 +1,14 @@
+#pragma once
+
+namespace std
+{
+	class mutex {
+		int _Type;
+		union {
+			void* _Critical_section[2];
+			void* _Cs_storage[sizeof(void*) == 8 ? 8 : 9];
+		};
+		long _Thread_id;
+		int _Count;
+	};
+}

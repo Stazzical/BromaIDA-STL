@@ -1,0 +1,9 @@
+#pragma once
+
+namespace std
+{
+	template <class _Ty>
+	struct atomic { mutable _Ty __a_; };
+
+	using atomic_bool = atomic<bool>;
+}
