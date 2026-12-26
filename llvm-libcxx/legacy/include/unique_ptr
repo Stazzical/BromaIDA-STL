@@ -1,0 +1,33 @@
+#pragma once
+
+#include "base"
+
+namespace std
+{
+	template <class T> struct default_delete {};
+	template <class T> struct default_delete<T[]> {};
+
+	template <class T, class D = default_delete<T>>
+	class unique_ptr
+	{
+	public:
+		typedef T    element_type;
+		typedef D    deleter_type;
+		typedef T*   pointer;
+
+	private:
+		Packed<T*, D> m_ptr;
+	};
+
+	template <class T, class D>
+	class unique_ptr<T[], D>
+	{
+	public:
+		typedef T    element_type;
+		typedef D    deleter_type;
+		typedef T*   pointer;
+
+	private:
+		Packed<T*, D> m_ptr;
+	};
+}

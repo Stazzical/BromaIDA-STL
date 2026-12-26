@@ -1,0 +1,28 @@
+#pragma once
+
+#include "cstddef"
+
+namespace std
+{
+	template <class I, I... Is> struct Indices {};
+
+	// one slot per element; the index keeps repeated types distinct, empty types take no space
+	template <size_t I, class T, bool = __is_empty(T) && !__is_final(T)>
+	struct TupleSlot { T value; };
+
+	template <size_t I, class T>
+	struct TupleSlot<I, T, true> : T {};
+
+	template <class Seq, class... Ts> struct TupleSlots;
+
+	template <size_t... Is, class... Ts>
+	struct TupleSlots<Indices<size_t, Is...>, Ts...> : TupleSlot<Is, Ts>... {};
+
+	template <class... Ts>
+	class tuple
+	{
+		TupleSlots<__make_integer_seq<Indices, size_t, sizeof...(Ts)>, Ts...> m_slots;
+	};
+
+	template <> class tuple<> {};
+}

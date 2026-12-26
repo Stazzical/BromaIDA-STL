@@ -1,0 +1,14 @@
+#pragma once
+
+namespace std
+{
+	template <class A, class B>
+	struct pair
+	{
+		typedef A first_type;
+		typedef B second_type;
+
+		A first;
+		B second;
+	};
+}

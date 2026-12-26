@@ -1,0 +1,31 @@
+#pragma once
+
+#include "allocator"
+#include "hash"
+#include "utility"
+
+namespace std
+{
+	template <class K, class V, class H = hash<K>, class E = equal_to<K>, class A = allocator<pair<const K, V>>>
+	class unordered_map
+	{
+	public:
+		typedef K                   key_type;
+		typedef V                   mapped_type;
+		typedef pair<const K, V>    value_type;
+		typedef H                   hasher;
+		typedef E                   key_equal;
+		typedef A                   allocator_type;
+		typedef value_type&         reference;
+		typedef const value_type&   const_reference;
+		typedef value_type*         pointer;
+		typedef const value_type*   const_pointer;
+		typedef size_t              size_type;
+		typedef ptrdiff_t           difference_type;
+
+		~unordered_map();  // non-POD like the real one, so arm64 keeps its tail padding closed
+
+	private:
+		HashTable<value_type, H, E, A> m_table;
+	};
+}

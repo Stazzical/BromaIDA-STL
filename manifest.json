@@ -1,0 +1,108 @@
+{
+  "version": "1.0.0",
+  "platforms": {
+    "win": {
+      "gd-2.208x": "msvc-stl/legacy",
+      "gd-2.209x": "msvc-stl/legacy"
+    },
+    "imac": {
+      "gd-2.208x": "llvm-libcxx/legacy",
+      "gd-2.209x": "llvm-libcxx/legacy"
+    },
+    "m1": {
+      "gd-2.208x": "llvm-libcxx/legacy",
+      "gd-2.209x": "llvm-libcxx/legacy"
+    },
+    "ios": {
+      "gd-2.208x": "llvm-libcxx/legacy",
+      "gd-2.209x": "llvm-libcxx/legacy"
+    },
+    "android32": {
+      "gd-2.208x": "gnu-libstdcxx/4.9",
+      "gd-2.209x": "llvm-libcxx/6.0.0"
+    },
+    "android64": {
+      "gd-2.208x": "gnu-libstdcxx/4.9",
+      "gd-2.209x": "llvm-libcxx/6.0.0"
+    }
+  },
+  "sets": {
+    "msvc-stl/legacy": {
+      "source": "Minimized headers previously bundled with BromaIDA (windows); original version unknown",
+      "licenses": [
+        "msvc-stl/legacy/LICENSE.md"
+      ],
+      "include": {
+        "win": [
+          "msvc-stl/legacy/include"
+        ]
+      }
+    },
+    "llvm-libcxx/legacy": {
+      "source": "Rewritten replacement for the macho headers previously bundled with BromaIDA, same layouts",
+      "licenses": [
+        "LICENSE"
+      ],
+      "include": {
+        "imac": [
+          "llvm-libcxx/legacy/include"
+        ],
+        "m1": [
+          "llvm-libcxx/legacy/include"
+        ],
+        "ios": [
+          "llvm-libcxx/legacy/include"
+        ]
+      }
+    },
+    "llvm-libcxx/6.0.0": {
+      "source": "Android NDK r16b",
+      "licenses": [
+        "llvm-libcxx/6.0.0/NOTICE",
+        "llvm-libcxx/6.0.0/NOTICE-abi",
+        "clang-builtins/r16b/NOTICE",
+        "android-sysroot/r16b/NOTICE"
+      ],
+      "include": {
+        "android32": [
+          "llvm-libcxx/6.0.0/include",
+          "llvm-libcxx/6.0.0/android-support",
+          "clang-builtins/r16b/include",
+          "android-sysroot/r16b/include",
+          "android-sysroot/r16b/include/arm-linux-androideabi"
+        ],
+        "android64": [
+          "llvm-libcxx/6.0.0/include",
+          "llvm-libcxx/6.0.0/android-support",
+          "clang-builtins/r16b/include",
+          "android-sysroot/r16b/include",
+          "android-sysroot/r16b/include/aarch64-linux-android"
+        ]
+      }
+    },
+    "gnu-libstdcxx/4.9": {
+      "source": "Android NDK r16b",
+      "licenses": [
+        "gnu-libstdcxx/4.9/NOTICE",
+        "clang-builtins/r16b/NOTICE",
+        "android-sysroot/r16b/NOTICE"
+      ],
+      "include": {
+        "android32": [
+          "gnu-libstdcxx/4.9/include",
+          "gnu-libstdcxx/4.9/libs/armeabi-v7a",
+          "clang-builtins/r16b/include",
+          "android-sysroot/r16b/include",
+          "android-sysroot/r16b/include/arm-linux-androideabi"
+        ],
+        "android64": [
+          "gnu-libstdcxx/4.9/include",
+          "gnu-libstdcxx/4.9/libs/arm64-v8a",
+          "clang-builtins/r16b/include",
+          "android-sysroot/r16b/include",
+          "android-sysroot/r16b/include/aarch64-linux-android"
+        ]
+      }
+    }
+  }
+}

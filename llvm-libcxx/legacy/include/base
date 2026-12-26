@@ -1,0 +1,29 @@
+#pragma once
+
+#include "cstddef"
+
+namespace std
+{
+	// `value` followed by `extra`, where an empty `extra` takes no space.
+	// Inheritance rather than [[no_unique_address]], which IDA's parser may drop.
+	template <class V, class E, bool = __is_empty(E) && !__is_final(E)>
+	struct Packed : E { V value; };
+
+	template <class V, class E>
+	struct Packed<V, E, false> { V value; E extra; };
+
+	template <class T>
+	struct allocator
+	{
+		typedef T             value_type;
+		typedef T*            pointer;
+		typedef const T*      const_pointer;
+		typedef size_t        size_type;
+		typedef ptrdiff_t     difference_type;
+
+		template <class U> struct rebind { typedef allocator<U> other; };
+	};
+
+	template <class T = void> struct less {};
+	template <class T = void> struct equal_to {};
+}

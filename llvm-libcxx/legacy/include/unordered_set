@@ -1,0 +1,29 @@
+#pragma once
+
+#include "allocator"
+#include "hash"
+
+namespace std
+{
+	template <class K, class H = hash<K>, class E = equal_to<K>, class A = allocator<K>>
+	class unordered_set
+	{
+	public:
+		typedef K                 key_type;
+		typedef K                 value_type;
+		typedef H                 hasher;
+		typedef E                 key_equal;
+		typedef A                 allocator_type;
+		typedef value_type&       reference;
+		typedef const value_type& const_reference;
+		typedef K*                pointer;
+		typedef const K*          const_pointer;
+		typedef size_t            size_type;
+		typedef ptrdiff_t         difference_type;
+
+		~unordered_set();  // non-POD like the real one, so arm64 keeps its tail padding closed
+
+	private:
+		HashTable<K, H, E, A> m_table;
+	};
+}

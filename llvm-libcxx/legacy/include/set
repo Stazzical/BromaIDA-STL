@@ -1,0 +1,39 @@
+#pragma once
+
+#include "allocator"
+#include "tree"
+
+namespace std
+{
+	template <class K, class C = less<K>, class A = allocator<K>>
+	class set
+	{
+	public:
+		typedef K               key_type;
+		typedef K               value_type;
+		typedef C               key_compare;
+		typedef C               value_compare;
+		typedef A               allocator_type;
+		typedef value_type&     reference;
+		typedef const value_type& const_reference;
+		typedef K*              pointer;
+		typedef const K*        const_pointer;
+		typedef size_t          size_type;
+		typedef ptrdiff_t       difference_type;
+
+		struct iterator
+		{
+			typedef K value_type;
+
+		private:
+			TreeEnd* m_node;
+		};
+		typedef iterator const_iterator;
+
+	public:
+		~set();  // non-POD like the real one, so arm64 keeps its tail padding closed
+
+	private:
+		Tree<K, C, A> m_tree;
+	};
+}

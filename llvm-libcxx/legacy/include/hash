@@ -1,0 +1,33 @@
+#pragma once
+
+#include "base"
+
+namespace std
+{
+	// only here to be specialized
+	template <class T> struct hash {};
+
+	struct HashLink
+	{
+		HashLink* next;
+	};
+
+	template <class V>
+	struct HashNode : HashLink
+	{
+		size_t hash;
+		V value;
+	};
+
+	// bucket array plus singly linked list, shared by unordered_map and unordered_set
+	// shortcut: stores the allocator as given rather than rebound, same size for any sane allocator
+	template <class V, class H, class E, class A>
+	struct HashTable
+	{
+		HashLink** buckets;
+		Packed<size_t, A> bucket_count;
+		Packed<HashLink, A> first;
+		Packed<size_t, H> size;
+		Packed<float, E> max_load_factor;
+	};
+}

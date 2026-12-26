@@ -1,0 +1,54 @@
+#pragma once
+
+#include "array"
+#include "allocator"
+#include "cstddef"
+
+namespace stl
+{
+	template <typename T>
+	struct StringData {
+		struct Short {
+			std::uint8_t sizex2;
+			std::array<T, 23> shortStorage;
+		};
+
+		struct Long {
+			std::size_t capacitym1;
+			std::size_t size;
+			T* longStorage;
+		};
+
+		union {
+			Short m_short;
+			Long m_long;
+		};
+	};
+}
+
+namespace std
+{
+	template <typename T>
+	class char_traits {};
+
+	template <class C, class Tr, class A>
+	class basic_string
+	{
+	public:
+		typedef Tr traits_type;
+		typedef C value_type;
+		typedef A allocator_type;
+		typedef typename allocator_type::size_type size_type;
+		typedef typename allocator_type::difference_type difference_type;
+		typedef value_type& reference;
+		typedef const value_type& const_reference;
+		typedef typename allocator_type::pointer pointer;
+		typedef typename allocator_type::const_pointer const_pointer;
+
+	private:
+		stl::StringData<C> m_data;
+	};
+
+	using string = basic_string<char, char_traits<char>, allocator<char>>;
+	using wstring = basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t>>;
+}

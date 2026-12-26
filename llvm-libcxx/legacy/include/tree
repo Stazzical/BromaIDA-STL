@@ -1,0 +1,38 @@
+#pragma once
+
+#include "base"
+
+namespace std
+{
+	struct TreeNodeBase;
+
+	// the header node: only its left child (the root) exists
+	struct TreeEnd
+	{
+		TreeNodeBase* left;
+	};
+
+	struct TreeNodeBase : TreeEnd
+	{
+		TreeNodeBase* right;
+		TreeEnd* parent;
+		bool is_black;
+	};
+
+	// deriving keeps `value` in the base's tail padding
+	template <class V>
+	struct TreeNode : TreeNodeBase
+	{
+		V value;
+	};
+
+	// red-black tree shared by map and set
+	// shortcut: stores the allocator as given rather than rebound to the node, same size for any sane allocator
+	template <class V, class C, class A>
+	struct Tree
+	{
+		TreeEnd* begin;
+		Packed<TreeEnd, A> end;
+		Packed<size_t, C> size;
+	};
+}
