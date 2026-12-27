@@ -3,6 +3,7 @@
 #include "cstddef"
 #include "utility"
 #include "__allocator_traits"
+#include "__pointer_traits"
 
 namespace std
 {
@@ -26,13 +27,12 @@ namespace std
 	};
 
 	template <class _Value_type, class _Voidptr>
-	struct _List_node { // list node
+	struct _List_node {
 		using value_type = _Value_type;
-		using _Nodeptr   = std::allocator_traits<_Voidptr>::template rebind_alloc<_List_node>;
-		_Nodeptr _Next; // successor node, or first element if head
-		_Nodeptr _Prev; // predecessor node, or last element if head
-		_Value_type _Myval = // the stored value, unused if head
-			_Returns_exactly<_Value_type>(); // fake a viable constructor to workaround GH-2749
+		using _Nodeptr   = typename pointer_traits<_Voidptr>::template rebind<_List_node>;
+		_Nodeptr _Next;
+		_Nodeptr _Prev;
+		_Value_type _Myval;
 	};
 
 	template <class _Ty>
@@ -40,7 +40,6 @@ namespace std
 		using _Node    = _List_node<_Ty, void*>;
 		using _Nodeptr = _Node*;
 	};
-
 
 	struct _Fake_allocator {};
 
@@ -62,7 +61,7 @@ namespace std
 	using _Iterator_base  = _Iterator_base0;
 
 	template <class _Alloc> // tests if allocator has simple addressing
-	inline constexpr bool _Is_simple_alloc_v =
+	constexpr bool _Is_simple_alloc_v =
 		is_same_v<typename allocator_traits<_Alloc>::size_type, size_t>
 		&& is_same_v<typename allocator_traits<_Alloc>::difference_type, ptrdiff_t>
 		&& is_same_v<typename allocator_traits<_Alloc>::pointer, typename _Alloc::value_type*>
@@ -84,7 +83,6 @@ namespace std
 		pointer _Myend; // pointer to end of array
 	};
 
-
 	template <class _Alloc>
 	using _Alloc_ptr_t = typename allocator_traits<_Alloc>::pointer;
 
@@ -94,7 +92,6 @@ namespace std
 		_Alloc& _Al;
 		pointer _Ptr;
 	};
-
 
 	template <class _Key, class... _Args>
 	struct _In_place_key_extract_map {
